@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hilltop Kitchen — မှာယူရန်</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Serif+Myanmar:wght@500;700;900&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --primary:#FF5A1F;
+    --secondary:#FF7A3D;
+    --bg:#F8F9FA;
+    --card:#FFFFFF;
+    --text:#222222;
+    --gray:#777777;
+    --accent:#FFD166;
+    --veg:#2E8B47;
+    --nonveg:#C0392B;
+    --radius:16px;
+    --shadow:0 8px 24px rgba(34,34,34,0.08);
+    --shadow-lg:0 16px 40px rgba(34,34,34,0.14);
+  }
+  [data-theme="dark"]{
+    --bg:#14151A;
+    --card:#1E1F26;
+    --text:#F2F2F2;
+    --gray:#A2A2AC;
+    --shadow:0 8px 24px rgba(0,0,0,0.35);
+    --shadow-lg:0 16px 40px rgba(0,0,0,0.5);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Poppins','Noto Sans Myanmar',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    transition:background 0.3s ease, color 0.3s ease;
+  }
+  h1,h2,h3{ font-family:'Poppins','Noto Serif Myanmar',serif; }
+  a{ text-decoration:none; color:inherit; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+  button{ font-family:inherit; border:none; cursor:pointer; }
+  .container{ max-width:1180px; margin:0 auto; padding:0 20px; }
+  .section-pad{ padding:70px 0; }
+  .section-tag{
+    color:var(--primary);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+    display:block;
+  }
+  .section-title{ font-size:clamp(24px,4vw,34px); font-weight:800; margin-bottom:14px; }
+  .section-sub{ color:var(--gray); font-size:15px; max-width:60ch; margin-bottom:36px; line-height:1.7; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 26px; border-radius:999px; font-weight:600; font-size:14.5px;
+    cursor:pointer; transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:active{ transform:scale(0.96); }
+  .btn-primary{ background:var(--primary); color:#fff; box-shadow:0 10px 24px rgba(255,90,31,0.35); }
+  .btn-primary:hover{ box-shadow:0 14px 30px rgba(255,90,31,0.45); }
+  .btn-ghost{ background:rgba(255,255,255,0.16); color:#fff; border:1.5px solid rgba(255,255,255,0.55); backdrop-filter:blur(6px); }
+  .btn-outline{ background:transparent; border:1.5px solid var(--primary); color:var(--primary); }
+  .btn-block{ width:100%; }
+
+  /* ---------------- NAV ---------------- */
+  .navbar{
+    position:sticky; top:0; z-index:200;
+    background:rgba(248,249,250,0.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(34,34,34,0.06);
+    transition:background 0.3s ease;
+  }
+  [data-theme="dark"] .navbar{ background:rgba(20,21,26,0.85); border-bottom:1px solid rgba(255,255,255,0.06); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:70px; }
+  .logo{ font-size:20px; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .logo span{ color:var(--primary); }
+  .nav-links{ display:flex; gap:30px; }
+  .nav-links a{ font-size:14.5px; font-weight:600; opacity:0.85; transition:opacity 0.2s; }
+  .nav-links a:hover{ opacity:1; color:var(--primary); }
+  .nav-actions{ display:flex; align-items:center; gap:14px; }
+  .icon-btn{
+    width:42px; height:42px; border-radius:50%; background:var(--card); box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center; font-size:16px; position:relative; color:var(--text);
+  }
+  .cart-badge{
+    position:absolute; top:-4px; right:-4px; background:var(--primary); color:#fff;
+    font-size:10.5px; font-weight:700; width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hamburger{ display:none; }
+  .mobile-menu{
+    display:none; flex-direction:column; gap:4px; background:var(--card); box-shadow:var(--shadow-lg);
+    position:absolute; top:70px; left:0; right:0; padding:14px 20px; border-radius:0 0 18px 18px;
+  }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{ padding:12px 6px; font-weight:600; border-bottom:1px solid rgba(34,34,34,0.06); }
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+    .hamburger{ display:flex; }
+  }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    position:relative; min-height:88vh; display:flex; align-items:center;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,122,61,0.35), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(255,209,102,0.25), transparent 45%),
+      linear-gradient(135deg, #2B2118 0%, #4A2E1F 55%, #6B3620 100%);
+    color:#fff; overflow:hidden;
+  }
+  .float-icon{
+    position:absolute; font-size:34px; opacity:0.35; animation:floaty 6s ease-in-out infinite;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+  }
+  @keyframes floaty{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-22px) rotate(8deg); }
+  }
+  .hero-content{ position:relative; z-index:2; max-width:640px; }
+  .hero-eyebrow{
+    display:inline-block; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.4);
+    padding:7px 16px; border-radius:999px; font-size:12.5px; font-weight:600; margin-bottom:18px; backdrop-filter:blur(6px);
+  }
+  .hero h1{ font-size:clamp(34px,6vw,58px); line-height:1.12; font-weight:800; margin-bottom:16px; }
+  .hero h1 em{ font-style:normal; color:var(--accent); }
+  .hero p{ font-size:16px; opacity:0.92; line-height:1.7; margin-bottom:30px; max-width:52ch; }
+  .hero-btns{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* ---------------- CATEGORY CHIPS ---------------- */
+  .cat-strip{ display:flex; gap:14px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; scrollbar-width:none; }
+  .cat-strip::-webkit-scrollbar{ display:none; }
+  .cat-chip{
+    flex:0 0 auto; background:var(--card); box-shadow:var(--shadow); border-radius:16px; padding:16px 22px;
+    display:flex; flex-direction:column; align-items:center; gap:8px; min-width:104px; cursor:pointer;
+    transition:transform 0.2s ease;
+    border:2px solid transparent;
+  }
+  .cat-chip:hover{ transform:translateY(-4px); }
+  .cat-chip.active{ border-color:var(--primary); }
+  .cat-chip .emoji{ font-size:26px; }
+  .cat-chip span{ font-size:12.5px; font-weight:600; text-align:center; }
+
+  /* ---------------- SEARCH & FILTERS ---------------- */
+  .search-row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:24px; }
+  .search-box{
+    flex:1; min-width:220px; display:flex; align-items:center; gap:10px; background:var(--card);
+    box-shadow:var(--shadow); border-radius:999px; padding:13px 20px;
+  }
+  .search-box input{ border:none; outline:none; background:transparent; width:100%; font-size:14.5px; font-family:inherit; color:var(--text); }
+  .filter-chips{ display:flex; gap:10px; flex-wrap:wrap; }
+  .filter-chip{
+    background:var(--card); box-shadow:var(--shadow); padding:10px 18px; border-radius:999px;
+    font-size:13px; font-weight:600; color:var(--text); transition:all 0.2s ease;
+  }
+  .filter-chip.active{ background:var(--primary); color:#fff; box-shadow:0 8px 20px rgba(255,90,31,0.35); }
+
+  /* ---------------- MENU GRID ---------------- */
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:22px;
+  }
+  .food-card{
+    background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;
+    display:flex; flex-direction:column; position:relative; transition:transform 0.25s ease, box-shadow 0.25s ease;
+    opacity:0; transform:translateY(24px);
+  }
+  .food-card.in-view{ opacity:1; transform:translateY(0); }
+  .food-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+  .food-img-wrap{ position:relative; height:150px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .food-img-wrap .icon-tile{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:52px; transition:transform 0.4s ease; }
+  .food-card:hover .icon-tile{ transform:scale(1.12) rotate(-4deg); }
+  .badge-best{
+    position:absolute; top:10px; left:10px; background:var(--accent); color:#3a2b00; font-size:10.5px;
+    font-weight:700; padding:5px 10px; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  }
+  .veg-dot{
+    position:absolute; top:10px; right:10px; width:22px; height:22px; border-radius:5px; background:#fff;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,0.2);
+  }
+  .veg-dot span{ width:10px; height:10px; border-radius:50%; }
+  .food-body{ padding:16px 16px 18px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .food-top-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .food-name{ font-size:15.5px; font-weight:700; }
+  .food-price{ font-family:'Poppins',sans-serif; font-weight:700; color:var(--primary); font-size:15px; white-space:nowrap; }
+  .food-desc{ font-size:12.5px; color:var(--gray); line-height:1.5; min-height:32px; }
+  .food-meta{ display:flex; align-items:center; gap:14px; font-size:12px; color:var(--gray); margin:2px 0 8px; }
+  .food-meta i{ color:var(--accent); }
+  .food-actions{ margin-top:auto; }
+  .add-btn{
+    width:100%; background:var(--text); color:#fff; padding:10px; border-radius:10px; font-weight:600;
+    font-size:13px; display:flex; align-items:center; justify-content:center; gap:6px; transition:background 0.2s;
+  }
+  .add-btn:hover{ background:var(--primary); }
+  .qty-stepper{
+    display:flex; align-items:center; justify-content:space-between; background:var(--bg); border-radius:10px; padding:6px 10px;
+  }
+  .qty-stepper button{ background:var(--card); width:26px; height:26px; border-radius:8px; font-size:15px; font-weight:700; box-shadow:var(--shadow); color:var(--text); }
+  .qty-stepper .num{ font-weight:700; font-size:14px; }
+
+  /* ---------------- ABOUT ---------------- */
+  .about-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+  .about-img{
+    border-radius:24px; overflow:hidden; box-shadow:var(--shadow-lg); aspect-ratio:1/0.9;
+    background:linear-gradient(135deg, var(--primary), #FFB199);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .about-img .big-emoji{ font-size:96px; filter:drop-shadow(0 10px 18px rgba(0,0,0,0.2)); }
+  .about-img .mini-emoji{ position:absolute; font-size:26px; opacity:0.55; }
+  .about-highlights{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:26px; }
+  .highlight{ display:flex; gap:12px; align-items:flex-start; }
+  .highlight i{ width:40px; height:40px; border-radius:12px; background:rgba(255,90,31,0.12); color:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .highlight strong{ display:block; font-size:14px; margin-bottom:2px; }
+  .highlight p{ font-size:12.5px; color:var(--gray); }
+  @media (max-width:860px){ .about-wrap{ grid-template-columns:1fr; } }
+
+  /* ---------------- REVIEWS ---------------- */
+  .review-track{ display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; scrollbar-width:none; }
+  .review-track::-webkit-scrollbar{ display:none; }
+  .review-card{
+    scroll-snap-align:start; flex:0 0 min(340px,86vw); background:var(--card); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:24px; display:flex; flex-direction:column; gap:12px;
+  }
+  .review-head{ display:flex; align-items:center; gap:12px; }
+  .review-head img{ width:44px; height:44px; border-radius:50%; object-fit:cover; }
+  .review-stars{ color:var(--accent); font-size:13px; }
+  .review-text{ font-size:13.5px; color:var(--gray); line-height:1.7; }
+
+  /* ---------------- GALLERY ---------------- */
+  .gallery-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .gallery-grid img{ border-radius:14px; height:150px; width:100%; object-fit:cover; cursor:pointer; transition:transform 0.3s ease; box-shadow:var(--shadow); }
+  .gallery-grid img:hover{ transform:scale(1.05); }
+  .gallery-placeholder{
+    height:150px; border-radius:14px; border:2px dashed rgba(34,34,34,0.18); background:var(--bg);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--gray);
+  }
+  .gallery-placeholder i{ font-size:22px; opacity:0.5; }
+  .gallery-placeholder span{ font-size:11.5px; font-weight:600; }
+  @media (max-width:700px){ .gallery-grid{ grid-template-columns:repeat(2,1fr); } }
+  .lightbox{
+    position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:500; display:none;
+    align-items:center; justify-content:center; padding:30px;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:92vw; max-height:86vh; border-radius:14px; }
+  .lightbox-close{ position:absolute; top:22px; right:26px; color:#fff; font-size:26px; background:rgba(255,255,255,0.15); width:44px; height:44px; border-radius:50%; }
+
+  /* ---------------- CONTACT ---------------- */
+  .contact-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .contact-card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px; }
+  .contact-row{ display:flex; gap:14px; align-items:flex-start; margin-bottom:18px; }
+  .contact-row i{ width:38px; height:38px; border-radius:10px; background:rgba(255,90,31,0.12); color:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .contact-row strong{ display:block; font-size:13.5px; margin-bottom:2px; }
+  .contact-row span{ font-size:13px; color:var(--gray); }
+  .map-frame{ border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); height:100%; min-height:280px; }
+  .map-frame iframe{ width:100%; height:100%; border:0; min-height:280px; }
+  .social-row{ display:flex; gap:10px; margin-top:16px; }
+  .social-row a{ width:38px; height:38px; border-radius:50%; background:var(--bg); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); }
+  @media (max-width:860px){ .contact-wrap{ grid-template-columns:1fr; } }
+
+  /* ---------------- FOOTER ---------------- */
+  footer{ background:var(--text); color:#fff; padding:44px 0 20px; }
+  [data-theme="dark"] footer{ background:#0B0C10; }
+  .footer-grid{ display:grid; grid-template-columns:2fr 1fr 1fr; gap:30px; margin-bottom:30px; }
+  .footer-grid h4{ font-size:14px; margin-bottom:14px; }
+  .footer-grid p, .footer-grid a{ font-size:13px; opacity:0.75; line-height:2; }
+  .footer-bottom{ text-align:center; font-size:12px; opacity:0.55; border-top:1px solid rgba(255,255,255,0.12); padding-top:18px; }
+  @media (max-width:700px){ .footer-grid{ grid-template-columns:1fr; } }
+
+  /* ---------------- CART DRAWER ---------------- */
+  .cart-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:300; display:none; }
+  .cart-overlay.open{ display:block; }
+  .cart-drawer{
+    position:fixed; top:0; right:0; bottom:0; width:min(420px,92vw); background:var(--bg); z-index:310;
+    transform:translateX(100%); transition:transform 0.35s cubic-bezier(.32,.72,0,1); display:flex; flex-direction:column;
+    box-shadow:-10px 0 40px rgba(0,0,0,0.25);
+  }
+  .cart-drawer.open{ transform:translateX(0); }
+  .cart-head{ display:flex; align-items:center; justify-content:space-between; padding:20px 22px; border-bottom:1px solid rgba(34,34,34,0.08); }
+  .cart-head h3{ font-size:18px; }
+  .cart-body{ flex:1; overflow-y:auto; padding:18px 22px; }
+  .cart-empty{ text-align:center; padding:60px 20px; color:var(--gray); }
+  .cart-empty i{ font-size:46px; margin-bottom:14px; color:var(--primary); opacity:0.5; }
+  .cart-item{ display:flex; gap:12px; padding:12px 0; border-bottom:1px dashed rgba(34,34,34,0.1); }
+  .cart-item img{ width:56px; height:56px; border-radius:10px; object-fit:cover; flex-shrink:0; }
+  .cart-item-info{ flex:1; }
+  .cart-item-info .name{ font-size:13.5px; font-weight:600; margin-bottom:2px; }
+  .cart-item-info .price{ font-size:12.5px; color:var(--gray); }
+  .cart-item-actions{ display:flex; align-items:center; gap:8px; }
+  .cart-item-actions button{ width:24px; height:24px; border-radius:6px; background:var(--card); box-shadow:var(--shadow); font-weight:700; color:var(--text); }
+  .remove-x{ color:var(--nonveg); font-size:13px; margin-left:6px; }
+  .summary-row{ display:flex; justify-content:space-between; font-size:13.5px; color:var(--gray); padding:6px 0; }
+  .summary-total{ display:flex; justify-content:space-between; font-size:18px; font-weight:800; padding:14px 0 4px; border-top:1px solid rgba(34,34,34,0.1); margin-top:8px; }
+  .form-block{ margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+  .form-label{ font-size:11.5px; color:var(--gray); font-weight:600; }
+  .form-input, .form-textarea, .form-select{
+    width:100%; border:1.5px solid rgba(34,34,34,0.12); background:var(--card); border-radius:10px;
+    padding:11px 12px; font-family:inherit; font-size:14px; color:var(--text);
+  }
+  .form-textarea{ resize:vertical; min-height:56px; }
+  .locate-btn{
+    display:inline-flex; align-items:center; gap:6px; background:rgba(255,90,31,0.1); border:1.5px solid var(--primary);
+    color:var(--primary); font-weight:700; font-size:12px; padding:9px 14px; border-radius:999px; cursor:pointer;
+  }
+  .locate-status{ font-size:11.5px; color:var(--gray); min-height:14px; }
+  .locate-status.error{ color:var(--nonveg); }
+  .locate-status.success{ color:var(--veg); }
+  .cart-footer{ padding:16px 22px 22px; border-top:1px solid rgba(34,34,34,0.08); display:flex; flex-direction:column; gap:10px; }
+  .btn-call{ background:var(--card); color:var(--text); box-shadow:var(--shadow); }
+  .btn-clear{ background:transparent; color:var(--nonveg); font-size:12.5px; text-align:center; padding:6px; font-weight:600; }
+
+  /* ---------------- MOBILE MINI BAR ---------------- */
+  .mini-cart-bar{
+    position:fixed; left:16px; right:16px; bottom:16px; background:var(--text); color:#fff; z-index:150;
+    border-radius:16px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between;
+    box-shadow:0 12px 30px rgba(0,0,0,0.25); transform:translateY(140%); transition:transform 0.3s ease; cursor:pointer;
+  }
+  .mini-cart-bar.visible{ transform:translateY(0); }
+  .mini-cart-bar .count{ font-size:11px; opacity:0.7; }
+  .mini-cart-bar .total{ font-size:17px; font-weight:800; }
+  .mini-cart-bar .cta{ background:var(--accent); color:#3a2b00; padding:9px 16px; border-radius:999px; font-size:12.5px; font-weight:700; }
+
+  /* ---------------- MISC ---------------- */
+  .back-top{
+    position:fixed; left:16px; bottom:16px; width:46px; height:46px; border-radius:50%; background:var(--card);
+    box-shadow:var(--shadow-lg); display:none; align-items:center; justify-content:center; z-index:150; color:var(--text);
+  }
+  .back-top.show{ display:flex; }
+  .toast{
+    position:fixed; bottom:90px; left:50%; transform:translate(-50%,20px); background:var(--text); color:#fff;
+    padding:12px 20px; border-radius:999px; font-size:13px; z-index:400; opacity:0; transition:all 0.3s ease; pointer-events:none;
+    box-shadow:0 10px 24px rgba(0,0,0,0.25);
+  }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+  ::selection{ background:var(--primary); color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <div class="logo">🍛 <span>Hilltop</span> Kitchen</div>
+    <ul class="nav-links">
+      <li><a href="#home">ပင်မ</a></li>
+      <li><a href="#menu">မီနူး</a></li>
+      <li><a href="#about">အကြောင်း</a></li>
+      <li><a href="#reviews">သုံးသပ်ချက်</a></li>
+      <li><a href="#gallery">ဓာတ်ပုံများ</a></li>
+      <li><a href="#contact">ဆက်သွယ်ရန်</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="darkToggle" aria-label="Dark mode"><i class="fa-solid fa-moon"></i></button>
+      <button class="icon-btn" id="cartIconBtn" aria-label="Cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="navCartBadge">0</span>
+      </button>
+      <button class="icon-btn hamburger" id="hamburgerBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">ပင်မ</a>
+    <a href="#menu">မီနူး</a>
+    <a href="#about">အကြောင်း</a>
+    <a href="#reviews">သုံးသပ်ချက်</a>
+    <a href="#gallery">ဓာတ်ပုံများ</a>
+    <a href="#contact">ဆက်သွယ်ရန်</a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <span class="float-icon" style="top:14%; left:8%;">🍛</span>
+  <span class="float-icon" style="top:65%; left:14%; animation-delay:1.2s;">🥟</span>
+  <span class="float-icon" style="top:22%; right:10%; animation-delay:0.6s;">🍞</span>
+  <span class="float-icon" style="top:70%; right:16%; animation-delay:1.8s;">🍵</span>
+  <div class="container hero-content">
+    <span class="hero-eyebrow">တောင်ပေါ်မြို့ငယ်၏ စားဖိုချောင် · ယခုနှစ်စတင်</span>
+    <h1>အိမ်တွင်းစား <em>အရသာ</em>ကို သင့်အိမ်တံခါးဆီ</h1>
+    <p>App ဒေါင်းလုတ်ဆွဲစရာမလိုပါ — ရွေးချယ်ပြီး မှာယူလိုက်ရုံပါ၊ ကျွန်တော်တို့ ချက်ပြုတ်ပို့ဆောင်ပေးပါမည်။</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> ယခုမှာယူပါ</a>
+      <a href="#menu" class="btn btn-ghost"><i class="fa-solid fa-book-open"></i> မီနူးကြည့်ရန်</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MENU / SEARCH / FILTER ===================== -->
+<section class="section-pad" id="menu">
+  <div class="container">
+    <span class="section-tag">မီနူး</span>
+    <h2 class="section-title">ဘာမှာချင်ပါသလဲ?</h2>
+    <p class="section-sub">ပူပူနွေးနွေး ချက်ပြုတ်ပေးပါမည် — အောက်ကနေ ရွေးချယ်ပြီး ခြင်းတောင်းထဲ ထည့်လိုက်ပါ။</p>
+
+    <div class="cat-strip" id="catStrip"></div>
+
+    <div class="search-row">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass" style="color:var(--gray)"></i>
+        <input type="text" id="searchInput" placeholder="အစားအစာ ရှာဖွေရန်...">
+      </div>
+    </div>
+    <div class="filter-chips" id="filterChips"></div>
+
+    <div class="menu-grid" id="menuGrid" style="margin-top:26px;"></div>
+    <p id="noResults" style="display:none; text-align:center; color:var(--gray); padding:40px 0;">ရှာမတွေ့ပါ — အခြားစကားလုံးဖြင့် ထပ်ရှာကြည့်ပါ။</p>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section-pad" id="about" style="background:var(--card);">
+  <div class="container about-wrap">
+    <div class="reveal">
+      <span class="section-tag">အကြောင်း</span>
+      <h2 class="section-title">တောင်ပေါ်ကနေ ချက်ပြုတ်ထားသော အိမ်တွင်းစားအရသာ</h2>
+      <p class="section-sub" style="margin-bottom:10px;">Hilltop Kitchen ကို ကျွန်တော်တို့ရဲ့မြို့ငယ်လေးမှာ စတင်ခဲ့ပါတယ် — နေ့စဉ် လတ်ဆတ်သော ပစ္စည်းများနဲ့ အိမ်တွင်းစားပုံစံအတိုင်း ချက်ပြုတ်ပါတယ်။</p>
+      <div class="about-highlights">
+        <div class="highlight"><i class="fa-solid fa-leaf"></i><div><strong>လတ်ဆတ်သောပစ္စည်း</strong><p>နေ့စဉ်ဈေးထဲကရောက်</p></div></div>
+        <div class="highlight"><i class="fa-solid fa-motorcycle"></i><div><strong>လျင်မြန်စွာပို့ဆောင်</strong><p>၃ ကီလိုမီတာအတွင်း</p></div></div>
+        <div class="highlight"><i class="fa-solid fa-hand-sparkles"></i><div><strong>သန့်ရှင်းသောစားဖိုချောင်</strong><p>ကျန်းမာရေးအလေးပေး</p></div></div>
+        <div class="highlight"><i class="fa-solid fa-heart"></i><div><strong>ကျေနပ်အောင်ချက်ပြုတ်ပေး</strong><p>အရသာကိုအာမခံ</p></div></div>
+      </div>
+    </div>
+    <div class="about-img reveal">
+      <span class="mini-emoji" style="top:12%; left:14%;">🌿</span>
+      <span class="mini-emoji" style="bottom:16%; right:16%;">🍅</span>
+      <span class="big-emoji">👨‍🍳</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REVIEWS ===================== -->
+<section class="section-pad" id="reviews">
+  <div class="container">
+    <span class="section-tag">သုံးသပ်ချက်များ</span>
+    <h2 class="section-title">ဖောက်သည်များ ဘယ်လိုပြောကြသလဲ</h2>
+    <p class="section-sub">* နမူနာသုံးသပ်ချက်များဖြစ်ပါသည် — အစားအစာစတင်ရောင်းပြီး ဖောက်သည်စစ်စစ်သုံးသပ်ချက်များနှင့် အစားထိုးပါ။</p>
+    <div class="review-track" id="reviewTrack"></div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="section-pad" id="gallery" style="background:var(--card);">
+  <div class="container">
+    <span class="section-tag">ဓာတ်ပုံများ</span>
+    <h2 class="section-title">ကျွန်တော်တို့ရဲ့ အစားအစာများ</h2>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section-pad" id="contact">
+  <div class="container">
+    <span class="section-tag">ဆက်သွယ်ရန်</span>
+    <h2 class="section-title">ကျွန်တော်တို့ကို ရှာဖွေပါ</h2>
+    <div class="contact-wrap" style="margin-top:20px;">
+      <div class="contact-card">
+        <div class="contact-row"><i class="fa-solid fa-location-dot"></i><div><strong>လိပ်စာ</strong><span id="contactAddress">တောင်ပေါ်မြို့ငယ်၊ (Google Maps တည်နေရာအတိုင်း)</span></div></div>
+        <div class="contact-row"><i class="fa-solid fa-phone"></i><div><strong>ဖုန်း</strong><span id="contactPhone">—</span></div></div>
+        <div class="contact-row"><i class="fa-solid fa-clock"></i><div><strong>ဖွင့်ချိန်</strong><span>နံနက် 11:00 – ည 9:30 (နေ့စဉ်)</span></div></div>
+        <div class="contact-row"><i class="fa-brands fa-facebook-messenger"></i><div><strong>Messenger</strong><span>Page ကနေတဆင့် အမြန်ဆက်သွယ်နိုင်ပါသည်</span></div></div>
+        <div class="social-row" id="socialRow"></div>
+      </div>
+      <div class="map-frame">
+        <iframe id="mapFrame" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:14px; font-size:12.5px;">
+      <a id="mapFallbackLink" href="#" target="_blank" style="color:var(--primary); font-weight:600;">
+        <i class="fa-solid fa-up-right-from-square"></i> မြေပုံ ဖွင့်မတက်ပါက ဒီနေရာကို နှိပ်ပါ
+      </a>
+    </p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="logo" style="color:#fff; margin-bottom:12px;">🍛 <span>Hilltop</span> Kitchen</div>
+      <p style="max-width:32ch;">တောင်ပေါ်မြို့ငယ်ကနေ အိမ်တွင်းစားအရသာကို သင့်အိမ်ထောင်စုဆီ ပို့ဆောင်ပေးနေပါသည်။</p>
+    </div>
+    <div>
+      <h4>လင့်ခ်များ</h4>
+      <p><a href="#menu">မီနူး</a></p>
+      <p><a href="#about">အကြောင်း</a></p>
+      <p><a href="#reviews">သုံးသပ်ချက်</a></p>
+      <p><a href="#contact">ဆက်သွယ်ရန်</a></p>
+    </div>
+    <div>
+      <h4>ဆက်သွယ်ရန်</h4>
+      <p id="footerPhone">ဖုန်း - —</p>
+      <p>နံနက် 11:00 – ည 9:30</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">© 2026 Hilltop Kitchen · နမူနာဒီဇိုင်း — အစစ်အမှန်အချက်အလက်ဖြင့် အစားထိုးပါ။</div>
+</footer>
+
+<!-- ===================== MINI CART BAR (mobile) ===================== -->
+<div class="mini-cart-bar" id="miniCartBar">
+  <div>
+    <div class="count" id="miniCartCount">ပစ္စည်း ၀ ခု</div>
+    <div class="total" id="miniCartTotal">₹0</div>
+  </div>
+  <div class="cta">ခြင်းတောင်းကြည့်ရန် →</div>
+</div>
+
+<!-- ===================== BACK TO TOP ===================== -->
+<button class="back-top" id="backTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- ===================== CART DRAWER ===================== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>သင့်ခြင်းတောင်း</h3>
+    <button class="icon-btn" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-body">
+    <div id="cartItemsWrap"></div>
+
+    <div class="summary-row"><span>အစားအစာကုန်ကျစရိတ်</span><span id="subtotalVal">₹0</span></div>
+    <div class="summary-row" id="deliveryRow"><span id="deliveryLabel">ပို့ဆောင်ခ</span><span id="deliveryVal">—</span></div>
+    <div class="summary-row" id="gstRow" style="display:none;"><span>အခွန် (GST)</span><span id="gstVal">₹0</span></div>
+    <div class="summary-total"><span>စုစုပေါင်း</span><span id="grandTotalVal">₹0</span></div>
+
+    <div class="form-block">
+      <div>
+        <label class="form-label">သင့်အမည်</label>
+        <input class="form-input" id="custName" type="text" placeholder="ဥပမာ - မောင်မောင်">
+      </div>
+      <div>
+        <label class="form-label">ဖုန်းနံပါတ်</label>
+        <input class="form-input" id="custPhone" type="tel" placeholder="ဖုန်းနံပါတ် ၁၀ လုံး">
+      </div>
+      <div>
+        <label class="form-label">ပို့ဆောင်ရမည့်လိပ်စာ</label>
+        <button type="button" class="locate-btn" id="locateBtn">📍 လက်ရှိတည်နေရာသုံးမည်</button>
+        <p class="locate-status" id="locateStatus"></p>
+        <textarea class="form-textarea" id="custAddress" placeholder="အိမ်/အထင်းသားနေရာ၊ ရပ်ကွက်"></textarea>
+      </div>
+      <div>
+        <label class="form-label">ပို့ဆောင်ချိန် (ရွေးချယ်ခွင့်)</label>
+        <input class="form-input" id="custTime" type="text" placeholder="ဥပမာ - အမြန်ဆုံး / ည ၇ နာရီ">
+      </div>
+      <div>
+        <label class="form-label">စားဖိုချောင်အတွက် မှတ်ချက် (ရွေးချယ်ခွင့်)</label>
+        <textarea class="form-textarea" id="custNote" placeholder="ဥပမာ - အစပ်နည်းနည်း၊ ကြက်သွန်နီမထည့်ပါနှင့်"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <button class="btn btn-primary btn-block" id="sendBtn" disabled><i class="fa-brands fa-facebook-messenger"></i> Messenger ဖြင့် မှာယူရန်</button>
+    <button class="btn btn-call btn-block" id="callBtn"><i class="fa-solid fa-phone"></i> စားဖိုချောင်ကို ဖုန်းခေါ်ရန်</button>
+    <button class="btn-clear" id="clearCartBtn">ခြင်းတောင်း ရှင်းလင်းရန်</button>
+    <p class="locate-status" id="sendHint" style="text-align:center;"></p>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   EDIT THESE BEFORE SHARING
+================================================================ */
+const RESTAURANT_NAME = "Hilltop Kitchen";
+const FACEBOOK_PAGE_USERNAME = "HilltopKitchen";     // part after facebook.com/
+const RESTAURANT_PHONE = "+911234567890";            // shown on Contact + tel: link
+const RESTAURANT_LAT = 30.0668;                      // replace with real coordinates
+const RESTAURANT_LNG = 79.0193;                      // (Google Maps → right-click spot → copy lat,lng)
+const DELIVERY_RATE_PER_KM = 10;                     // ₹ per km
+const GST_ENABLED = false;                           // turn on only if the restaurant is GST-registered
+const GST_RATE_PERCENT = 5;                          // used only if GST_ENABLED = true
+/* ================================================================ */
+
+const CAT_GRADIENTS = {
+  starters: "linear-gradient(135deg,#FFDAB9,#FFB199)",
+  mains:    "linear-gradient(135deg,#FFD8A8,#FF9F68)",
+  breads:   "linear-gradient(135deg,#FCE8B2,#F6C453)",
+  drinks:   "linear-gradient(135deg,#C7E9C0,#7FC29B)",
+};
+
+const MENU = [
+  { id:"s1", category:"အစပျိုးစားစရာများ", catKey:"starters", name:"ဟင်းသီးဟင်းရွက် မိုမို (၈ လုံး)", desc:"အငွေ့ပေါင်း၊ စပ်သောနံနံရည်နှင့်တွဲသည်", price:90, isVeg:true, rating:4.5, prep:15, best:true, icon:"🥟" },
+  { id:"s2", category:"အစပျိုးစားစရာများ", catKey:"starters", name:"ကြက်သားပါကိုရာ", desc:"အကြွေပါပြီး ကြက်သွန်ဖြူ-ချင်းရည်ဖျော်ထားသော", price:140, isVeg:false, rating:4.3, prep:18, best:false, icon:"🍗" },
+  { id:"s3", category:"အစပျိုးစားစရာများ", catKey:"starters", name:"ပနီးယားတစ်ကာ", desc:"မီးကင်ထားပြီး ပူဒီနာနံနံရည်နှင့်", price:160, isVeg:true, rating:4.6, prep:20, best:false, icon:"🧀" },
+  { id:"m1", category:"အဓိကဟင်းလျာများ", catKey:"mains", name:"ဒါလ်မခနီ", desc:"နှေးညှင်းစွာချက်ထားသော ပဲညို၊ နို့ဓာတ်ပါ", price:150, isVeg:true, rating:4.7, prep:25, best:false, icon:"🍲" },
+  { id:"m2", category:"အဓိကဟင်းလျာများ", catKey:"mains", name:"ကြက်သားဟင်း", desc:"အိမ်တွင်းစားပုံစံ၊ မုန်ညင်းဆီအခြေခံ", price:220, isVeg:false, rating:4.8, prep:28, best:true, icon:"🍛" },
+  { id:"m3", category:"အဓိကဟင်းလျာများ", catKey:"mains", name:"ဟင်းသီးဟင်းရွက်ရောဟင်း", desc:"ရာသီအလိုက် ဟင်းသီးဟင်းရွက်၊ ဟင်းရည်ပါးပါး", price:130, isVeg:true, rating:4.2, prep:20, best:false, icon:"🥘" },
+  { id:"m4", category:"အဓိကဟင်းလျာများ", catKey:"mains", name:"ကြက်ဥဟင်း", desc:"ကြက်ဥနှစ်လုံး၊ ကြက်သွန်နီ-ခရမ်းချဉ်သီးမဆလာ", price:120, isVeg:false, rating:4.1, prep:18, best:false, icon:"🍳" },
+  { id:"b1", category:"နံပြားနှင့် ထမင်း", catKey:"breads", name:"ရိုတီ", desc:"", price:15, isVeg:true, rating:4.4, prep:8, best:false, icon:"🫓" },
+  { id:"b2", category:"နံပြားနှင့် ထမင်း", catKey:"breads", name:"ထောပတ်နံပြား", desc:"", price:35, isVeg:true, rating:4.5, prep:10, best:false, icon:"🫓" },
+  { id:"b3", category:"နံပြားနှင့် ထမင်း", catKey:"breads", name:"ထမင်းပေါင်း", desc:"", price:60, isVeg:true, rating:4.3, prep:12, best:false, icon:"🍚" },
+  { id:"d1", category:"အဖျော်ယမကာများ", catKey:"drinks", name:"မဆလာလက်ဖက်ရည်", desc:"", price:20, isVeg:true, rating:4.6, prep:6, best:false, icon:"☕" },
+  { id:"d2", category:"အဖျော်ယမကာများ", catKey:"drinks", name:"အချိုရည်လက်ဆီ", desc:"", price:50, isVeg:true, rating:4.5, prep:6, best:false, icon:"🥤" },
+  { id:"d3", category:"အဖျော်ယမကာများ", catKey:"drinks", name:"ဒိန်ရည်", desc:"", price:30, isVeg:true, rating:4.0, prep:5, best:false, icon:"🥛" },
+];
+
+const CATEGORIES = [
+  { key:"starters", label:"အစပျိုးစားစရာ", emoji:"🥟" },
+  { key:"mains", label:"အဓိကဟင်းလျာ", emoji:"🍛" },
+  { key:"breads", label:"နံပြား/ထမင်း", emoji:"🍞" },
+  { key:"drinks", label:"အဖျော်ယမကာ", emoji:"🍵" },
+];
+
+const REVIEWS = [
+  { name:"မောင်ကျော်ဇင်", rating:5, text:"အရသာအရမ်းကောင်းပြီး လျင်မြန်စွာ ပို့ဆောင်ပေးပါတယ်။ ထပ်မှာယူဦးမှာပါ။" },
+  { name:"မခင်သီတာ", rating:4, text:"ဒါလ်မခနီက အိမ်တွင်းစားပုံစံအတိုင်း အရသာရှိပါတယ်။ ဈေးနှုန်းလည်း သင့်တင့်ပါတယ်။" },
+  { name:"ကိုသန်းထွန်း", rating:5, text:"Messenger နဲ့ မှာလိုက်တာ အရမ်းလွယ်ပါတယ်၊ တည်နေရာလည်း အတိအကျရောက်ပါတယ်။" },
+];
+
+// Add real photo URLs here once available, e.g. "https://yourhost.com/photo1.jpg" — leave "" for a placeholder tile.
+const GALLERY_IMAGES = ["", "", "", "", "", ""];
+
+/* ---------------- STATE ---------------- */
+let cart = {};               // id -> qty
+let customerLocation = null; // { lat, lng }
+let activeCategory = "all";
+let activeVeg = "all";       // all | veg | nonveg
+let searchTerm = "";
+
+const BURMESE_DIGITS = ["၀","၁","၂","၃","၄","၅","၆","၇","၈","၉"];
+function toMyanmarNum(n){ return String(n).split("").map(ch => /[0-9]/.test(ch) ? BURMESE_DIGITS[ch] : ch).join(""); }
+function fmt(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+function findItem(id){ return MENU.find(i => i.id === id); }
+
+/* ---------------- DISTANCE / DELIVERY FEE ---------------- */
+function distanceKm(lat1, lon1, lat2, lon2){
+  const R = 6371;
+  const dLat = (lat2-lat1) * Math.PI/180;
+  const dLon = (lon2-lon1) * Math.PI/180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return R * 2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+function getDeliveryFee(){
+  if(!customerLocation) return null;
+  const km = distanceKm(RESTAURANT_LAT, RESTAURANT_LNG, customerLocation.lat, customerLocation.lng);
+  return { km, fee: Math.round(km * DELIVERY_RATE_PER_KM) };
+}
+
+/* ---------------- TOAST ---------------- */
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(()=> t.classList.remove("show"), 1800);
+}
+
+/* ---------------- CATEGORY STRIP ---------------- */
+function renderCatStrip(){
+  const el = document.getElementById("catStrip");
+  const chips = [{key:"all", label:"အားလုံး", emoji:"🍽️"}, ...CATEGORIES];
+  el.innerHTML = chips.map(c => `
+    <div class="cat-chip ${activeCategory===c.key ? 'active':''}" data-cat="${c.key}">
+      <span class="emoji">${c.emoji}</span><span>${c.label}</span>
+    </div>
+  `).join("");
+  el.querySelectorAll(".cat-chip").forEach(chip=>{
+    chip.onclick = () => { activeCategory = chip.dataset.cat; renderCatStrip(); renderFilterChips(); renderMenu(); };
+  });
+}
+
+/* ---------------- FILTER CHIPS (veg/nonveg) ---------------- */
+function renderFilterChips(){
+  const el = document.getElementById("filterChips");
+  const opts = [
+    {key:"all", label:"အားလုံး"},
+    {key:"veg", label:"🟢 သက်သတ်လွတ်"},
+    {key:"nonveg", label:"🔴 အသား/ငါး ပါ"},
+  ];
+  el.innerHTML = opts.map(o => `<button class="filter-chip ${activeVeg===o.key?'active':''}" data-veg="${o.key}">${o.label}</button>`).join("");
+  el.querySelectorAll("[data-veg]").forEach(btn=>{
+    btn.onclick = () => { activeVeg = btn.dataset.veg; renderFilterChips(); renderMenu(); };
+  });
+}
+
+/* ---------------- MENU RENDER ---------------- */
+function renderMenu(){
+  const grid = document.getElementById("menuGrid");
+  const filtered = MENU.filter(item=>{
+    if(activeCategory !== "all" && item.catKey !== activeCategory) return false;
+    if(activeVeg === "veg" && !item.isVeg) return false;
+    if(activeVeg === "nonveg" && item.isVeg) return false;
+    if(searchTerm && !(item.name.includes(searchTerm) || item.desc.includes(searchTerm))) return false;
+    return true;
+  });
+
+  document.getElementById("noResults").style.display = filtered.length ? "none" : "block";
+
+  grid.innerHTML = filtered.map(item => `
+    <div class="food-card reveal" data-id="${item.id}">
+      <div class="food-img-wrap" style="background:${CAT_GRADIENTS[item.catKey]}">
+        <div class="icon-tile">${item.icon}</div>
+        ${item.best ? `<span class="badge-best">⭐ အရသာအကောင်းဆုံး</span>` : ""}
+        <span class="veg-dot"><span style="background:${item.isVeg ? 'var(--veg)' : 'var(--nonveg)'}"></span></span>
+      </div>
+      <div class="food-body">
+        <div class="food-top-row">
+          <span class="food-name">${item.name}</span>
+          <span class="food-price">${fmt(item.price)}</span>
+        </div>
+        ${item.desc ? `<p class="food-desc">${item.desc}</p>` : `<p class="food-desc"></p>`}
+        <div class="food-meta">
+          <span><i class="fa-solid fa-star"></i> ${item.rating}</span>
+          <span><i class="fa-regular fa-clock"></i> ${item.prep} မိနစ်</span>
+        </div>
+        <div class="food-actions" id="actions-${item.id}"></div>
+      </div>
+    </div>
+  `).join("");
+
+  filtered.forEach(item => renderCardActions(item.id));
+  observeReveals();
+}
+
+function renderCardActions(id){
+  const el = document.getElementById(`actions-${id}`);
+  const qty = cart[id] || 0;
+  if(qty === 0){
+    el.innerHTML = `<button class="add-btn" data-add="${id}"><i class="fa-solid fa-plus"></i> ခြင်းတောင်းထဲထည့်ရန်</button>`;
+    el.querySelector("[data-add]").onclick = () => changeQty(id, 1, true);
+  } else {
+    el.innerHTML = `
+      <div class="qty-stepper">
+        <button data-dec>−</button>
+        <span class="num">${qty}</span>
+        <button data-inc>+</button>
+      </div>`;
+    el.querySelector("[data-dec]").onclick = () => changeQty(id, -1);
+    el.querySelector("[data-inc]").onclick = () => changeQty(id, 1);
+  }
+}
+
+function changeQty(id, delta, showAddedToast){
+  const current = cart[id] || 0;
+  const next = Math.max(0, current + delta);
+  if(next === 0) delete cart[id]; else cart[id] = next;
+  renderCardActions(id);
+  updateCartUI();
+  if(showAddedToast) showToast(`${findItem(id).name} ထည့်ပြီးပါပြီ ✓`);
+}
+
+/* ---------------- CART TOTALS ---------------- */
+function cartTotal(){ return Object.entries(cart).reduce((s,[id,qty])=> s + findItem(id).price*qty, 0); }
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+
+function updateCartUI(){
+  const count = cartCount();
+  const subtotal = cartTotal();
+  const delivery = getDeliveryFee();
+  const gst = GST_ENABLED ? subtotal * (GST_RATE_PERCENT/100) : 0;
+  const grand = subtotal + (delivery ? delivery.fee : 0) + gst;
+
+  document.getElementById("navCartBadge").textContent = toMyanmarNum(count);
+  document.getElementById("miniCartCount").textContent = `ပစ္စည်း ${toMyanmarNum(count)} ခု`;
+  document.getElementById("miniCartTotal").textContent = fmt(subtotal + (delivery?delivery.fee:0) + gst);
+  document.getElementById("miniCartBar").classList.toggle("visible", count > 0);
+
+  // drawer body
+  const wrap = document.getElementById("cartItemsWrap");
+  const entries = Object.entries(cart);
+  if(entries.length === 0){
+    wrap.innerHTML = `<div class="cart-empty"><i class="fa-solid fa-cart-shopping"></i><p>ခြင်းတောင်း ဗလာဖြစ်နေပါသည် — အရသာရှိတာလေး ထည့်လိုက်ပါ။</p></div>`;
+  } else {
+    wrap.innerHTML = entries.map(([id,qty])=>{
+      const item = findItem(id);
+      return `
+        <div class="cart-item">
+          <div style="width:56px;height:56px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;background:${CAT_GRADIENTS[item.catKey]}">${item.icon}</div>
+          <div class="cart-item-info">
+            <div class="name">${item.name}</div>
+            <div class="price">${qty} × ${fmt(item.price)} = ${fmt(qty*item.price)}</div>
+            <div class="cart-item-actions" style="margin-top:6px;">
+              <button data-dec="${id}">−</button>
+              <span class="num" style="font-size:13px; font-weight:700;">${qty}</span>
+              <button data-inc="${id}">+</button>
+              <span class="remove-x" data-remove="${id}"><i class="fa-solid fa-trash"></i></span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    wrap.querySelectorAll("[data-dec]").forEach(b=> b.onclick = ()=> changeQty(b.dataset.dec, -1));
+    wrap.querySelectorAll("[data-inc]").forEach(b=> b.onclick = ()=> changeQty(b.dataset.inc, 1));
+    wrap.querySelectorAll("[data-remove]").forEach(b=> b.onclick = ()=> { delete cart[b.dataset.remove]; updateCartUI(); renderMenu(); });
+  }
+
+  document.getElementById("subtotalVal").textContent = fmt(subtotal);
+  const deliveryLabel = document.getElementById("deliveryLabel");
+  const deliveryVal = document.getElementById("deliveryVal");
+  if(delivery){
+    deliveryLabel.textContent = `ပို့ဆောင်ခ (${delivery.km.toFixed(1)} km)`;
+    deliveryVal.textContent = fmt(delivery.fee);
+  } else {
+    deliveryLabel.textContent = "ပို့ဆောင်ခ";
+    deliveryVal.textContent = "တည်နေရာသုံးပြီး တွက်ပါမည်";
+  }
+
+  document.getElementById("gstRow").style.display = GST_ENABLED ? "flex" : "none";
+  if(GST_ENABLED) document.getElementById("gstVal").textContent = fmt(gst);
+
+  document.getElementById("grandTotalVal").textContent = fmt(grand);
+  validateForm();
+}
+
+/* ---------------- FORM VALIDATION ---------------- */
+function validateForm(){
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
+  const ok = cartCount() > 0 && name && phone.length >= 8 && address;
+  document.getElementById("sendBtn").disabled = !ok;
+}
+["custName","custPhone","custAddress","custNote","custTime"].forEach(id=>{
+  document.getElementById(id).addEventListener("input", validateForm);
+});
+
+/* ---------------- CART DRAWER OPEN/CLOSE ---------------- */
+function openCart(){ document.getElementById("cartOverlay").classList.add("open"); document.getElementById("cartDrawer").classList.add("open"); }
+function closeCart(){ document.getElementById("cartOverlay").classList.remove("open"); document.getElementById("cartDrawer").classList.remove("open"); }
+document.getElementById("cartIconBtn").onclick = openCart;
+document.getElementById("miniCartBar").onclick = openCart;
+document.getElementById("cartOverlay").onclick = closeCart;
+document.getElementById("closeCart").onclick = closeCart;
+document.getElementById("clearCartBtn").onclick = () => {
+  cart = {}; updateCartUI(); renderMenu(); showToast("ခြင်းတောင်း ရှင်းလင်းပြီးပါပြီ");
+};
+
+/* ---------------- GEOLOCATION ---------------- */
+document.getElementById("locateBtn").onclick = () => {
+  const btn = document.getElementById("locateBtn");
+  const status = document.getElementById("locateStatus");
+  if(!navigator.geolocation){
+    status.textContent = "ဤဘရောက်ဆာတွင် တည်နေရာအင်္ဂါရပ် မရရှိနိုင်ပါ — လိပ်စာကို ကိုယ်တိုင်ရိုက်ထည့်ပါ။";
+    status.className = "locate-status error";
+    return;
+  }
+  btn.disabled = true; btn.textContent = "📍 တည်နေရာရှာနေသည်…"; status.textContent = ""; status.className = "locate-status";
+
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    const lat = pos.coords.latitude, lng = pos.coords.longitude;
+    customerLocation = { lat, lng };
+    btn.disabled = false; btn.textContent = "📍 လက်ရှိတည်နေရာသုံးမည်";
+    try{
+      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18`);
+      const data = await res.json();
+      if(data && data.display_name) document.getElementById("custAddress").value = data.display_name;
+      status.textContent = "တည်နေရာသတ်မှတ်ပြီးပါပြီ — အောက်ကလိပ်စာကို စစ်ဆေးပါ။";
+      status.className = "locate-status success";
+    }catch(e){
+      status.textContent = "တည်နေရာရပါပြီ။ လိပ်စာရှာမတွေ့ပါ — အထင်းသားနေရာထည့်ပေးပါ။";
+      status.className = "locate-status success";
+    }
+    updateCartUI();
+  }, (err) => {
+    btn.disabled = false; btn.textContent = "📍 လက်ရှိတည်နေရာသုံးမည်";
+    status.textContent = err.code === err.PERMISSION_DENIED
+      ? "တည်နေရာခွင့်ပြုချက် ငြင်းပယ်ခံရသည် — လိပ်စာကို ကိုယ်တိုင်ရိုက်ထည့်ပါ။"
+      : "သင့်တည်နေရာကို ရှာမတွေ့ပါ — လိပ်စာကို ကိုယ်တိုင်ရိုက်ထည့်ပါ။";
+    status.className = "locate-status error";
+  }, { enableHighAccuracy:true, timeout:10000 });
+};
+
+/* ---------------- ORDER MESSAGE + SEND ---------------- */
+function buildOrderMessage(){
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
+  const note = document.getElementById("custNote").value.trim();
+  const time = document.getElementById("custTime").value.trim();
+
+  let msg = `မှာယူမှုအသစ် — ${RESTAURANT_NAME}\n\n`;
+  Object.entries(cart).forEach(([id,qty])=>{
+    const item = findItem(id);
+    msg += `${qty} x ${item.name} — ${fmt(item.price*qty)}\n`;
+  });
+  const subtotal = cartTotal();
+  const delivery = getDeliveryFee();
+  const gst = GST_ENABLED ? subtotal * (GST_RATE_PERCENT/100) : 0;
+  msg += `\nအစားအစာကုန်ကျစရိတ် - ${fmt(subtotal)}\n`;
+  if(delivery) msg += `ပို့ဆောင်ခ (${delivery.km.toFixed(1)} km) - ${fmt(delivery.fee)}\n`;
+  else msg += `ပို့ဆောင်ခ - တည်နေရာအလိုက် နောက်မှအတည်ပြုပါမည်\n`;
+  if(GST_ENABLED) msg += `အခွန် (GST ${GST_RATE_PERCENT}%) - ${fmt(gst)}\n`;
+  msg += `စုစုပေါင်း - ${fmt(subtotal + (delivery?delivery.fee:0) + gst)}\n\n`;
+  msg += `အမည် - ${name}\nဖုန်း - ${phone}\nလိပ်စာ - ${address}\n`;
+  if(customerLocation) msg += `မြေပုံတည်နေရာ - https://www.google.com/maps?q=${customerLocation.lat},${customerLocation.lng}\n`;
+  if(time) msg += `ပို့ဆောင်ချိန် - ${time}\n`;
+  if(note) msg += `မှတ်ချက် - ${note}\n`;
+  msg += `\nငွေပေးချေမှု - ပို့ဆောင်ပြီး ငွေသားချေမည်`;
+  return msg;
+}
+
+document.getElementById("sendBtn").onclick = async () => {
+  const msg = buildOrderMessage();
+  const btn = document.getElementById("sendBtn");
+  const hint = document.getElementById("sendHint");
+  let copied = false;
+  try{ await navigator.clipboard.writeText(msg); copied = true; }catch(e){ copied = false; }
+  window.open(`https://m.me/${FACEBOOK_PAGE_USERNAME}`, "_blank");
+  if(copied){
+    btn.innerHTML = "ကူးယူပြီးပါပြီ — Messenger ဖွင့်နေသည်…";
+    hint.textContent = "ချက်တင်းရှည်နှိပ်ပြီး ကူးထည့် (Paste) လိုက်ပါ။";
+  } else {
+    btn.innerHTML = "Messenger ဖွင့်နေသည်…";
+    hint.textContent = "အလိုအလျောက်ကူးယူမှု မအောင်မြင်ပါ — Messenger ထဲတွင် မှာယူမှုကို ကိုယ်တိုင်ရိုက်ထည့်ပါ။";
+  }
+  setTimeout(()=> btn.innerHTML = '<i class="fa-brands fa-facebook-messenger"></i> Messenger ဖြင့် မှာယူရန်', 4000);
+};
+
+document.getElementById("callBtn").onclick = () => { window.location.href = `tel:${RESTAURANT_PHONE}`; };
+
+/* ---------------- SEARCH ---------------- */
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchTerm = e.target.value.trim();
+  renderMenu();
+});
+
+/* ---------------- REVIEWS ---------------- */
+function renderReviews(){
+  const track = document.getElementById("reviewTrack");
+  track.innerHTML = REVIEWS.map(r => `
+    <div class="review-card reveal">
+      <div class="review-head">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;">${r.name.charAt(0)}</div>
+        <div>
+          <div style="font-weight:700; font-size:13.5px;">${r.name}</div>
+          <div class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div>
+        </div>
+      </div>
+      <p class="review-text">${r.text}</p>
+    </div>
+  `).join("");
+  observeReveals();
+}
+// auto-scroll the review track slowly
+let reviewScrollDir = 1;
+setInterval(()=>{
+  const track = document.getElementById("reviewTrack");
+  if(!track) return;
+  track.scrollLeft += reviewScrollDir * 1.2;
+  if(track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) reviewScrollDir = -1;
+  if(track.scrollLeft <= 0) reviewScrollDir = 1;
+}, 30);
+
+/* ---------------- GALLERY + LIGHTBOX ---------------- */
+function renderGallery(){
+  const grid = document.getElementById("galleryGrid");
+  grid.innerHTML = GALLERY_IMAGES.map((src, i) => {
+    if(src){
+      return `<img src="${src}" loading="lazy" data-full="${src}">`;
+    }
+    return `<div class="gallery-placeholder" data-slot="${i}"><i class="fa-solid fa-camera"></i><span>ဓာတ်ပုံ ထည့်ရန်</span></div>`;
+  }).join("");
+  grid.querySelectorAll("img").forEach(img=>{
+    img.onclick = () => {
+      document.getElementById("lightboxImg").src = img.dataset.full;
+      document.getElementById("lightbox").classList.add("open");
+    };
+  });
+}
+document.getElementById("lightboxClose").onclick = () => document.getElementById("lightbox").classList.remove("open");
+document.getElementById("lightbox").onclick = (e) => { if(e.target.id === "lightbox") e.currentTarget.classList.remove("open"); };
+
+/* ---------------- CONTACT / MAP ---------------- */
+function renderContact(){
+  document.getElementById("contactPhone").textContent = RESTAURANT_PHONE;
+  document.getElementById("footerPhone").textContent = `ဖုန်း - ${RESTAURANT_PHONE}`;
+  document.getElementById("mapFrame").src = `https://maps.google.com/maps?q=${RESTAURANT_LAT},${RESTAURANT_LNG}&z=15&output=embed`;
+  document.getElementById("mapFallbackLink").href = `https://www.google.com/maps?q=${RESTAURANT_LAT},${RESTAURANT_LNG}`;
+  document.getElementById("socialRow").innerHTML = `<a href="https://m.me/${FACEBOOK_PAGE_USERNAME}" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>`;
+}
+
+/* ---------------- DARK MODE ---------------- */
+document.getElementById("darkToggle").onclick = () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "" : "dark");
+  document.getElementById("darkToggle").innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+};
+
+/* ---------------- MOBILE MENU ---------------- */
+document.getElementById("hamburgerBtn").onclick = () => document.getElementById("mobileMenu").classList.toggle("open");
+document.querySelectorAll(".mobile-menu a").forEach(a => a.onclick = () => document.getElementById("mobileMenu").classList.remove("open"));
+
+/* ---------------- BACK TO TOP ---------------- */
+window.addEventListener("scroll", () => {
+  document.getElementById("backTop").classList.toggle("show", window.scrollY > 500);
+});
+document.getElementById("backTop").onclick = () => window.scrollTo({ top:0, behavior:"smooth" });
+
+/* ---------------- SCROLL REVEAL ---------------- */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add("in-view"); });
+}, { threshold:0.12 });
+function observeReveals(){
+  document.querySelectorAll(".reveal:not(.in-view), .food-card:not(.in-view)").forEach(el => revealObserver.observe(el));
+}
+
+/* ---------------- INIT ---------------- */
+renderCatStrip();
+renderFilterChips();
+renderMenu();
+renderReviews();
+renderGallery();
+renderContact();
+updateCartUI();
+observeReveals();
+</script>
+
+</body>
+</html>
